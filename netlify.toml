@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "frontend/dist"
+
+[functions]
+  directory = "frontend/netlify/functions"
+  node_bundler = "esbuild"
+
+# Single Page Application fallback so React routes & /medplusehealthcare resolve cleanly
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
